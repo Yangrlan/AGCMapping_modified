@@ -1,7 +1,7 @@
 # AGCMapping_modified
 A modified version for AGCMapping.
 ### Dependencies
-The code are tested on Ubuntu 20.04 and RTX 3060.
+The codes are tested on Ubuntu 20.04 and RTX 3060.
 1. Install [cuda-11.3](https://developer.nvidia.com/cuda-11.3.0-download-archive). 
 
 2. Create the anaconda environment.
@@ -26,7 +26,6 @@ python setup.py install --blas_include_dirs=${CONDA_PREFIX}/include --blas=openb
 cd ..
 ```
 
-
 5. Install python requirements.
 ```sh
 pip install setuptools==58.0.4
@@ -42,6 +41,7 @@ python setup.py install
 ```
 
 7. Install Eigen 3.4.0 and GTSAM 4.0.3. 
+
 Remember to use Eigen 3.4.0 when building GTSAM. Edit the CMakeLists.txt as follows:
 ```
 option(GTSAM_USE_SYSTEM_EIGEN "Find and use system-installed Eigen. If 'off', use the one bundled with GTSAM" ON)
@@ -54,6 +54,7 @@ if(GTSAM_USE_SYSTEM_EIGEN)
 ```
 
 8. Other requirements.
+
 Following the setup file of `FAST_LIO`.
 
 ## Test the ground-aerial mapping
@@ -61,7 +62,7 @@ Following the setup file of `FAST_LIO`.
 1. mkdir catkin_ws && cd catkin_ws
 2. mkdir src
 3. mkdir -p result/{aerial,ground,log,pcd,poses}
-4. git clone https://github.com/Yangrlan/AGCMapping_modified.git
+4. cd src && git clone https://github.com/Yangrlan/AGCMapping_modified.git
 5. cd .. && catkin_make
 6. source devel/setup.bash
 7. roslaunch ga_slam run_main.launch
@@ -70,7 +71,8 @@ Following the setup file of `FAST_LIO`.
 10. rosbag play your.bag
 ```
 Remember to modify the file path in `main.yaml` and `generate_gd_corrs.py`.
-Check the mapping result:
+
+After playing the bag, check the mapping result using pcl_viewer:
 ```
 cd ./result/pcd
 pcl_viewer -bc 255,255,255 -fc 255,0,0 ground.pcd -fc 0,255,0 aerial.pcd
