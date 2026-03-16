@@ -1,0 +1,11 @@
+<launch>
+    <include file="$(find fast_lio)/launch/single_robot.launch">
+        <arg name="robot_prefix" value="robot_1"/>
+  	</include>
+    
+
+    <include file="$(find fast_lio)/launch/single_robot.launch">
+        <arg name="robot_prefix" value="robot_0"/>
+  	</include>
+
+</launch>
